@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,viewport-fit=cover,initial-scale=1.0" />
+  <title>PNG → Minecraft Bedrock Emoji .mcpack</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- JSZip CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Emoji PNG → Minecraft Bedrock .mcpack</h1>
+
+    <section class="controls">
+      <label class="file">
+        Upload ZIP (PNG files named &lt;category&gt;_&lt;name&gt;.png):
+        <input id="zipInput" type="file" accept=".zip" />
+      </label>
+
+      <label>
+        Resource pack name:
+        <input id="packName" type="text" value="Emoji Pack" />
+      </label>
+
+      <div class="buttons">
+        <button id="processBtn" disabled>Generate .mcpack</button>
+        <a id="downloadLink" style="display:none"></a>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </section>
+
+    <section id="preview" class="preview" hidden>
+      <h2>Preview</h2>
+      <div id="categoriesGrid" class="grid"></div>
+      <small>Note: sprites are 32×32. Download the .mcpack and import into Minecraft Bedrock 1.20+.</small>
+    </section>
+
+    <section class="notes">
+      <h2>Notes</h2>
+      <ul>
+        <li>PNG filenames must follow <code>category_name.png</code>. Category is the prefix before the first underscore.</li>
+        <li>Each PNG must be exactly 32×32 pixels.</li>
+        <li>The app runs entirely in your browser (no server).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
